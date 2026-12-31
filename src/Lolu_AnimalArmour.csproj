@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup>
+<TargetFramework>net11.0</TargetFramework>
+<ImplicitUsings>enable</ImplicitUsings>
+<Nullable>enable</Nullable>
+<Version>0.0.4</Version>
+<MeitouDir Condition="'$(MeitouDir)'==''">$(MSBuildProjectDirectory)/../lib</MeitouDir>
+</PropertyGroup>
+<ItemGroup>
+<Reference Include="$(MeitouDir)/0Harmony.dll" Private="false"/>
+<Reference Include="$(MeitouDir)/Meitou.Data.dll" Private="false" />
+<Reference Include="$(MeitouDir)/Meitou.Core.dll" Private="false" />
+<Reference Include="$(MeitouDir)/Meitou.Simulation.dll" Private="false"/>
+<Reference Include="$(MeitouDir)/MeitouClient.dll" Private="false"/>
+</ItemGroup>
+<Target Name="StageMod" AfterTargets="Build">
+  <PropertyGroup>
+    <ModDir>$(MSBuildProjectDirectory)/../artifacts/Armour Slot for Animals (Meitou Client Plugin)</ModDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <ModFiles Include="$(MSBuildProjectDirectory)/../mod/Armour Slot for Animals (Meitou Client Plugin)/*" />
+  </ItemGroup>
+  <Copy SourceFiles="@(ModFiles);$(TargetPath)" DestinationFolder="$(ModDir)" />
+</Target>
+</Project>
